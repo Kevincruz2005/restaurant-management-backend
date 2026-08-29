@@ -34,4 +34,18 @@ public class OrderController {
         String email = authentication.getName();
         return ResponseEntity.ok(orderService.getMyOrders(email));
     }
+
+    @org.springframework.web.bind.annotation.GetMapping("/orders")
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<java.util.List<OrderResponse>> getAllOrders() {
+        return ResponseEntity.ok(orderService.getAllOrders());
+    }
+
+    @org.springframework.web.bind.annotation.PutMapping("/{id}/status")
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<OrderResponse> updateStatus(
+            @org.springframework.web.bind.annotation.PathVariable Long id,
+            @Valid @RequestBody com.sqrock.restaurant.dto.UpdateStatusRequest request) {
+        return ResponseEntity.ok(orderService.updateStatus(id, request.getStatus()));
+    }
 }

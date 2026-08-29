@@ -72,6 +72,33 @@ public class OrderService {
         return orders.stream().map(this::mapToResponse).toList();
     }
 
+    public List<OrderResponse> getAllOrders() {
+        List<Order> orders = orderRepository.findAllByOrderByCreatedAtDesc();
+        return orders.stream().map(this::mapToResponse).toList();
+    }
+
+    @Transactional
+    public OrderResponse updateStatus(Long orderId, String newStatusStr) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found with id: " + orderId));
+
+        com.sqrock.restaurant.enums.OrderStatus newStatus;
+        try {
+            newStatus = com.sqrock.restaurant.enums.OrderStatus.valueOf(newStatusStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new BadRequestException("Invalid status. Must be PENDING, PREPARING, OUT_FOR_DELIVERY, or DELIVERED");
+        }
+
+        if (!order.getStatus().canTransitionTo(newStatus)) {
+            throw new com.sqrock.restaurant.exception.InvalidStatusTransitionException(
+                    "Invalid transition from " + order.getStatus() + " to " + newStatus);
+        }
+
+        order.setStatus(newStatus);
+        orderRepository.save(order);
+        return mapToResponse(order);
+    }
+
     private OrderResponse mapToResponse(Order order) {
         List<OrderItemResponse> itemResponses = order.getOrderItems().stream()
                 .map(item -> OrderItemResponse.builder()
