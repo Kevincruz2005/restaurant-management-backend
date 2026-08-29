@@ -28,4 +28,10 @@ public class OrderController {
         String email = authentication.getName(); // Email is the subject in the JWT token
         return new ResponseEntity<>(orderService.placeOrder(email, request), HttpStatus.CREATED);
     }
+
+    @org.springframework.web.bind.annotation.GetMapping("/my-orders")
+    public ResponseEntity<java.util.List<OrderResponse>> getMyOrders(Authentication authentication) {
+        String email = authentication.getName();
+        return ResponseEntity.ok(orderService.getMyOrders(email));
+    }
 }

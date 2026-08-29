@@ -67,6 +67,11 @@ public class OrderService {
         return mapToResponse(savedOrder);
     }
 
+    public List<OrderResponse> getMyOrders(String email) {
+        List<Order> orders = orderRepository.findByUserEmailOrderByCreatedAtDesc(email);
+        return orders.stream().map(this::mapToResponse).toList();
+    }
+
     private OrderResponse mapToResponse(Order order) {
         List<OrderItemResponse> itemResponses = order.getOrderItems().stream()
                 .map(item -> OrderItemResponse.builder()
