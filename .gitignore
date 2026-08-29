@@ -1,0 +1,32 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven wrapper (if added later)
+!.mvn/wrapper/maven-wrapper.jar
+
+# Environment / secrets
+.env
+*.env
+
+# Logs
+*.log
+
+# Debug and testing artifacts — never commit these
+*.jar
+*.class
+*.zip
+azure_logs*/
+*_test.sh
+*_results.txt
+test_*.sh
+RunUpdate.*
