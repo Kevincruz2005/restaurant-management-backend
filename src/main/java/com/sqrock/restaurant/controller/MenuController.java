@@ -29,6 +29,13 @@ public class MenuController {
         return ResponseEntity.ok(menuService.updateItem(id, request));
     }
 
+    @GetMapping
+    public ResponseEntity<java.util.List<MenuItemResponse>> getAllItems(
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String search) {
+        return ResponseEntity.ok(menuService.getAllItems(category, search));
+    }
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteItem(@PathVariable Long id) {

@@ -70,6 +70,24 @@ public class MenuService {
         menuItemRepository.deleteById(id);
     }
 
+    public java.util.List<MenuItemResponse> getAllItems(String categoryStr, String search) {
+        java.util.List<MenuItem> items;
+        
+        if (categoryStr != null && !categoryStr.isBlank() && search != null && !search.isBlank()) {
+            Category category = Category.valueOf(categoryStr.toUpperCase());
+            items = menuItemRepository.findByCategoryAndNameContainingIgnoreCase(category, search);
+        } else if (categoryStr != null && !categoryStr.isBlank()) {
+            Category category = Category.valueOf(categoryStr.toUpperCase());
+            items = menuItemRepository.findByCategory(category);
+        } else if (search != null && !search.isBlank()) {
+            items = menuItemRepository.findByNameContainingIgnoreCase(search);
+        } else {
+            items = menuItemRepository.findAll();
+        }
+        
+        return items.stream().map(this::mapToResponse).toList();
+    }
+
     private MenuItemResponse mapToResponse(MenuItem item) {
         return MenuItemResponse.builder()
                 .id(item.getId())
