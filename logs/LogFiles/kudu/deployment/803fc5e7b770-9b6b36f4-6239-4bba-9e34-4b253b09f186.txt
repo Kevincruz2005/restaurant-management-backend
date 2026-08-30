@@ -1,0 +1,42 @@
+2026-08-29T15:43:38  Fetching changes.
+2026-08-29T15:43:38    Cleaning up temp folders from previous zip deployments and extracting pushed zip file /tmp/zipdeploy/app.jar (58.14 MB) to /tmp/zipdeploy/extracted
+2026-08-29T15:43:41  Updating submodules.
+2026-08-29T15:43:41  Preparing deployment for commit id '4910667d-2'.
+2026-08-29T15:43:42  PreDeployment: context.CleanOutputPath False
+2026-08-29T15:43:42  PreDeployment: context.OutputPath /home/site/wwwroot
+2026-08-29T15:43:42  Running build. Project type: OneDeploy
+2026-08-29T15:43:42  Copying the manifest
+2026-08-29T15:43:42  Running deployment command...
+2026-08-29T15:43:43    Command: /opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False False  
+2026-08-29T15:43:43    Run rsync from: /tmp/zipdeploy/extracted/ to: /home/site/wwwroot/ in 8 parallel threads
+2026-08-29T15:43:43    Delete options: clean=False, use manifest=False, directory to ignore=
+2026-08-29T15:43:43    Prev manifest = /home/site/deployments/875cf485-d4b1-4c8c-9d15-48abf2c40ff9/manifest and next /home/site/deployments/4910667d-2f11-45b6-a8e5-e3058c488fd8/manifest
+2026-08-29T15:43:43    Cleaning up /tmp//filelist.txt and /tmp//splits
+2026-08-29T15:43:43    Creating a list of all files at /tmp//filelist.txt
+2026-08-29T15:43:43    No directory to exclude.
+2026-08-29T15:43:43    Created /tmp//filelist.txt. Total number of files to be synced = 1.
+2026-08-29T15:43:43    Created batches from the list of files. Processing 1 files in each thread
+2026-08-29T15:43:43    Running rsync for filelist /tmp//splits/split.aa from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-08-29T15:43:47    
+2026-08-29T15:43:47    Number of files: 1 (reg: 1)
+2026-08-29T15:43:47    Number of created files: 0
+2026-08-29T15:43:47    Number of deleted files: 0
+2026-08-29T15:43:47    Number of regular files transferred: 1
+2026-08-29T15:43:47    Total file size: 60.97M bytes
+2026-08-29T15:43:47    Total transferred file size: 60.97M bytes
+2026-08-29T15:43:47    Literal data: 60.97M bytes
+2026-08-29T15:43:47    Matched data: 0 bytes
+2026-08-29T15:43:47    File list size: 0
+2026-08-29T15:43:47    File list generation time: 0.001 seconds
+2026-08-29T15:43:47    File list transfer time: 0.000 seconds
+2026-08-29T15:43:47    Total bytes sent: 54.36M
+2026-08-29T15:43:47    Total bytes received: 35
+2026-08-29T15:43:47    
+2026-08-29T15:43:47    sent 54.36M bytes  received 35 bytes  12.08M bytes/sec
+2026-08-29T15:43:47    total size is 60.97M  speedup is 1.12
+2026-08-29T15:43:47    Attempt 1: Rsync for filelist /tmp//splits/split.aa completed with exit code 0
+2026-08-29T15:43:47    Completed successfully in 4 seconds
+2026-08-29T15:43:47  Build completed succesfully.
+2026-08-29T15:43:47  Running post deployment command(s)...
+2026-08-29T15:43:47  Triggering container recycle for OneDeploy by adding/updating restartTrigger.txt to the site root path
+2026-08-29T15:43:48  Deployment successful. deployer = OneDeploy deploymentPath = OneDeploy

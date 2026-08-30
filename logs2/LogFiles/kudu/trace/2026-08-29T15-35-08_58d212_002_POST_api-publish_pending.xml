@@ -1,0 +1,45 @@
+<step title="Incoming Request" date="2026-08-29T15:35:08.145" instance="58d212" url="/api/publish?type=jar&amp;restart=true&amp;isAsync=true&amp;trackDeploymentProgress=true" method="POST" type="request" pid="833,1,5" Accept="*/*" Host="restaurant-management-api.scm.azurewebsites.net" User-Agent="azure-webapp-maven-plugin/2.14.1 installationId:8128dfb97d9410ff448d8c7a13bc8562c73a25c5eb9d92a8dba0aeb0b09c8727 sessionId:5029d32a-7962-41ba-8747-9fe16c852e3b" Authorization="Bea..." Content-Type="application/octet-stream" Date="Sat, 29 Aug 2026 15:33:26 GMT" Content-Length="60966441" x-ms-return-client-request-id="true" x-ms-client-request-id="ca0f475a-e2b2-4a4d-b2e2-c459a937fde0" X-ARR-LOG-ID="ca0f475a-e2b2-4a4d-b2e2-c459a937fde0" CLIENT-IP="27.5.233.187:43862" X-SITE-DEPLOYMENT-ID="restaurant-management-api" WAS-DEFAULT-HOSTNAME="restaurant-management-api.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/publish?type=jar&amp;restart=true&amp;isAsync=true&amp;trackDeploymentProgress=true" X-Client-IP="27.5.233.187" X-Client-Port="43862" >
+  <step title="OneDeploy" date="2026-08-29T15:35:09.179" >
+    <step title="None repository commit" date="2026-08-29T15:35:09.189" >
+      <step title="Commit id: 875cf485-d4b1-4c8c-9d15-48abf2c40ff9" date="2026-08-29T15:35:09.191" Message="N/A" AuthorName="N/A" AuthorEmail="N/A" /><!-- duration: 1ms -->
+    </step><!-- duration: 5ms -->
+    <step title="Starting PushDeployAsync" date="2026-08-29T15:35:09.195" /><!-- duration: 1ms -->
+    <step title="Writing artifact to /tmp/zipdeploy/app.jar" date="2026-08-29T15:35:09.220" >
+      <step title="Writing multipart request body to /tmp/zipdeploy/app.jar" date="2026-08-29T15:35:09.222" /><!-- duration: 1ms -->
+      <step title="Writing zip file to /tmp/zipdeploy/app.jar" date="2026-08-29T15:35:09.225" /><!-- duration: 4301ms -->
+    </step><!-- duration: 4357ms -->
+    <step title="Attempting to fetch target branch HEAD" date="2026-08-29T15:35:13.606" /><!-- duration: 2ms -->
+    <step title="Acquiring Deployment Lock" date="2026-08-29T15:35:13.637" /><!-- duration: 11ms -->
+    <step title="Acquired Deployment Lock" date="2026-08-29T15:35:14.015" /><!-- duration: 2ms -->
+    <step title="Performing fetch based deployment" date="2026-08-29T15:35:14.021" >
+      <step title="Creating temporary deployment" date="2026-08-29T15:35:14.023" /><!-- duration: 103ms -->
+      <step title="Releasing Deployment Lock" date="2026-08-29T15:35:15.514" /><!-- duration: 20ms -->
+      <step title="Moving /tmp/zipdeploy/extracted to /tmp/zipdeploy/extracted/app.jar" date="2026-08-29T15:35:15.554" /><!-- duration: 10ms -->
+      <step title="None repository commit" date="2026-08-29T15:35:15.594" >
+        <step title="Commit id: 875cf485-d4b1-4c8c-9d15-48abf2c40ff9" date="2026-08-29T15:35:15.612" Message="OneDeploy" AuthorName="N/A" AuthorEmail="N/A" /><!-- duration: 2ms -->
+      </step><!-- duration: 38ms -->
+      <step title="Deployment timer started" date="2026-08-29T15:35:17.647" >
+        <step title="DeploymentManager.Deploy(id:875cf485-d4b1-4c8c-9d15-48abf2c40ff9)" date="2026-08-29T15:35:17.697" >
+          <step title="Collecting changeset information" date="2026-08-29T15:35:17.716" /><!-- duration: 162ms -->
+          <step title="Updating submodules" date="2026-08-29T15:35:17.907" /><!-- duration: 1198ms -->
+          <step title="Determining deployment builder" date="2026-08-29T15:35:19.504" >
+            <step title="Builder is OneDeployBuilder" date="2026-08-29T15:35:19.509" /><!-- duration: 1ms -->
+          </step><!-- duration: 7ms -->
+          <step title="PreDeployment: context.CleanOutputPath False" date="2026-08-29T15:35:19.680" >
+            <step title="PreDeployment: context.OutputPath /home/site/wwwroot" date="2026-08-29T15:35:19.836" >
+              <step title="Building" date="2026-08-29T15:35:20.016" >
+                <step title="Executing external process" date="2026-08-29T15:35:20.519" type="process" path="starter.sh" arguments="/opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False False  " /><!-- duration: 6997ms -->
+                <step title="Modified file to trigger a restart of the app container." date="2026-08-29T15:35:28.011" /><!-- duration: 18ms -->
+                <step title="Skip function trigger and logicapp sync because function is not enabled." date="2026-08-29T15:35:28.031" /><!-- duration: 2ms -->
+              </step><!-- duration: 8775ms -->
+            </step><!-- duration: 8958ms -->
+            <step title="Cleaning up temp files" date="2026-08-29T15:35:28.795" /><!-- duration: 2ms -->
+            <step title="Cleaning up temp files" date="2026-08-29T15:35:28.820" /><!-- duration: 517ms -->
+            <step title="Reloading status file with latest updates" date="2026-08-29T15:35:29.439" >
+              <step title="WebHooksManager.PublishEventAsync: PostDeployment" date="2026-08-29T15:35:29.477" /><!-- duration: 643ms -->
+            </step><!-- duration: 690ms -->
+            <step title="Cleaning up temporary deployment - fetch deployment was successful" date="2026-08-29T15:35:30.179" /><!-- duration: 11ms -->
+          </step><!-- duration: 10631ms -->
+        </step><!-- duration: 12663ms -->
+        <step title="Outgoing response" date="2026-08-29T15:35:30.613" type="response" statusCode="200" statusText="OK" /><!-- duration: 29ms -->
+      </step><!-- duration: 13034ms -->

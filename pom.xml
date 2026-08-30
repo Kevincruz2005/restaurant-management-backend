@@ -139,7 +139,7 @@
                             <resource>
                                 <type>jar</type>
                                 <directory>${project.basedir}/target</directory>
-                                <includes><include>*.jar</include></includes>
+                                <includes><include>${project.build.finalName}.jar</include></includes>
                             </resource>
                         </resources>
                     </deployment>

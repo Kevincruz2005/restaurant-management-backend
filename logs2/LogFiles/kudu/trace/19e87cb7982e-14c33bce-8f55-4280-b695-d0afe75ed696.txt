@@ -1,0 +1,1 @@
+2026-08-29T15:35:08  Startup Request, url: /api/publish?type=jar&restart=true&isAsync=true&trackDeploymentProgress=true, method: POST, type: request, pid: 833,1,5, ScmType: None
